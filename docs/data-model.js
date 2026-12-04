@@ -1,5 +1,5 @@
 /**
- * Promptly data model (proposal, schema v4)
+ * Pipify data model (proposal, schema v4)
  * Organisation to AccessLog are server-side records, not part of the local Database.
  * Plain JavaScript with JSDoc types, so no build step is needed.
  * Dates are 'YYYY-MM-DD'. Timestamps are full ISO strings.
@@ -149,7 +149,7 @@ const CATEGORIES = ['Research','Design','Strategy','Delivery','Leadership','Stak
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 
-/** Convert the current 'promptly-v3' saved state into the v4 shape.
+/** Convert the current 'pipify-v3' (or older 'promptly-v3') saved state into the v4 shape.
  *  @returns {Database} */
 function migrateV3(old, now = new Date().toISOString()) {
   const s = old.settings || {};

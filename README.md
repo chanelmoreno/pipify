@@ -1,6 +1,6 @@
-# Promptly
+# Pipify
 
-Promptly helps people track their goals and wins at work, openly and on their own terms. Later, companies will be able to use it with their teams.
+Pipify helps people track their goals and wins at work, openly and on their own terms. Later, companies will be able to use it with their teams.
 
 ## Where we are today
 
@@ -11,7 +11,7 @@ Promptly helps people track their goals and wins at work, openly and on their ow
 
 ## Recommended tools
 
-**Our rule:** use free or open-source tools wherever possible until Promptly has users who bring in revenue.
+**Our rule:** use free or open-source tools wherever possible until Pipify has users who bring in revenue.
 
 | Part | In plain words | Our choice |
 |---|---|---|
@@ -68,7 +68,7 @@ We chose Cloudflare over Vercel because Vercel's free plan is only for personal 
 
 **While on free plans:** export a copy of the database regularly, and do not put real company data in it until we have reliable backups.
 
-**When to start paying:** when real users depend on Promptly, a company signs up, or we get close to a limit.
+**When to start paying:** when real users depend on Pipify, a company signs up, or we get close to a limit.
 
 Prices and limits change, so check [Supabase pricing](https://supabase.com/pricing), [Cloudflare pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Vercel's terms](https://vercel.com/terms).
 
@@ -92,7 +92,7 @@ A "data model" is a list of the things we store. The detailed version is in [`do
 | Evidence | A link or image supporting an entry | In the app now, to be updated |
 | Job | A job you are interested in or applying for | In the app now, to be updated |
 | Settings | Theme, background and year | In the app now, to be updated |
-| User | A person using Promptly | Partly in the app (name and job description) |
+| User | A person using Pipify | Partly in the app (name and job description) |
 | Goal | Something you are working towards | Planned |
 | CheckIn | A progress update on a goal | Planned |
 | Organisation | A company | Later |
@@ -115,7 +115,7 @@ A "data model" is a list of the things we store. The detailed version is in [`do
 
 ## Still to decide
 
-- Will Promptly's own code be open source? If so, we need to choose a licence.
+- Will Pipify's own code be open source? If so, we need to choose a licence.
 - Who keeps an assigned goal when someone leaves a company?
 - Can a company require sharing? Our suggestion: not for personal goals.
-- What privacy and workplace law advice do we need before a company uses Promptly?
+- What privacy and workplace law advice do we need before a company uses Pipify?

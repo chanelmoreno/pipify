@@ -24,12 +24,12 @@ let S = { entries:[], jobs:[], settings:{ jobDescription:'', userName:'', bgKey:
 let editId = null;
 
 function load() {
-  try { const d = localStorage.getItem('promptly-v3'); if(d) Object.assign(S, JSON.parse(d)); } catch(e){}
+  try { const d = localStorage.getItem('pipify-v3') || localStorage.getItem('promptly-v3'); if(d) Object.assign(S, JSON.parse(d)); } catch(e){}
   if(!Array.isArray(S.jobs)) S.jobs = [];
   if(typeof S.settings.userName !== 'string') S.settings.userName = '';
   document.getElementById('yr').value = S.settings.currentYear;
 }
-function save() { localStorage.setItem('promptly-v3', JSON.stringify(S)); }
+function save() { localStorage.setItem('pipify-v3', JSON.stringify(S)); }
 
 /* ── HELPERS ── */
 function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2); }
@@ -116,14 +116,14 @@ function renderDash(entries) {
       <div class="dash-heading">${S.settings.currentYear} Overview</div>
       <div class="dash-sub">${total} accomplishment${total!==1?'s':''} logged</div>
     </div>
-    ${!S.settings.jobDescription?`<div class="jd-bar fu"><div class="jd-bar-text"><div class="jd-bar-title">Add your job description</div><div class="jd-bar-sub">Promptly surfaces what to evidence for your review</div></div><button class="jd-cta" onclick="openSettings()">Add JD</button></div>`:''}
+    ${!S.settings.jobDescription?`<div class="jd-bar fu"><div class="jd-bar-text"><div class="jd-bar-title">Add your job description</div><div class="jd-bar-sub">Pipify surfaces what to evidence for your review</div></div><button class="jd-cta" onclick="openSettings()">Add JD</button></div>`:''}
     <div class="stats-row">
       ${[{l:'Total entries',v:total,s:`${S.settings.currentYear}`},{l:'High impact',v:high,s:`of ${total} total`},{l:'Categories',v:active.length,s:'areas covered'},{l:'Peak month',v:topM,s:top?top[1]+' entries':'no data yet',sm:true}].map(x=>`
         <div class="gp stat-card fu"><div class="stat-lbl">${x.l}</div><div class="stat-val" style="${x.sm?'font-size:32px':''}">${x.v}</div><div class="stat-sub">${x.s}</div></div>
       `).join('')}
     </div>
     ${renderJobSummary()}
-    ${total===0?`<div class="gp fu" style="width:100%"><div class="empty"><div class="empty-title">Start tracking your wins</div><div class="empty-desc">Log accomplishments throughout the year — Promptly builds your performance story automatically.</div><button class="empty-btn" onclick="openAddEntry()">+ Add your first entry</button></div></div>`:`
+    ${total===0?`<div class="gp fu" style="width:100%"><div class="empty"><div class="empty-title">Start tracking your wins</div><div class="empty-desc">Log accomplishments throughout the year — Pipify builds your performance story automatically.</div><button class="empty-btn" onclick="openAddEntry()">+ Add your first entry</button></div></div>`:`
     <div class="two-col">
       <div class="gp panel-inner fu">
         <div class="panel-title">Year in review</div>
@@ -523,7 +523,7 @@ function renderJobs(){
       <div class="gp fu" style="max-width:520px;width:100%">
         <div class="empty">
           <div class="empty-title">Track your next move</div>
-          <div class="empty-desc">Add roles you're interested in, follow each one through applications and interviews, and let Promptly draft your follow-up emails.</div>
+          <div class="empty-desc">Add roles you're interested in, follow each one through applications and interviews, and let Pipify draft your follow-up emails.</div>
           <button class="empty-btn" onclick="openAddJob()">+ Add your first job</button>
         </div>
       </div>
@@ -944,7 +944,7 @@ function delEntry() {
 function exportData() {
   const b=new Blob([JSON.stringify(S.entries,null,2)],{type:'application/json'});
   const u=URL.createObjectURL(b), a=document.createElement('a');
-  a.href=u; a.download=`promptly-${S.settings.currentYear}.json`; a.click(); URL.revokeObjectURL(u);
+  a.href=u; a.download=`pipify-${S.settings.currentYear}.json`; a.click(); URL.revokeObjectURL(u);
   toast('Exported');
 }
 function clearAll() {
