@@ -11,13 +11,15 @@ Promptly helps people track their goals and wins at work, openly and on their ow
 
 ## Recommended tools
 
+**Our rule:** use free or open-source tools wherever possible until Promptly has users who bring in revenue.
+
 | Part | In plain words | Our choice |
 |---|---|---|
 | Frontend | What you see and click | **Next.js** (built on React), written in TypeScript |
 | Backend | The behind-the-scenes rules | **Next.js** server code with **Supabase** |
 | Database | Where information is kept | **PostgreSQL**, provided by Supabase |
 | Logins and file uploads | Accounts and images | **Supabase** |
-| Hosting | Where the website lives | **Vercel** |
+| Hosting | Where the website lives | **Cloudflare Workers** (free plan) |
 
 This is a recommendation for our situation. No single choice is best for every project.
 
@@ -35,6 +37,18 @@ This is a recommendation for our situation. No single choice is best for every p
 - It gives us the database, logins and file storage together, so there is less to build ourselves.
 - It offers a Sydney location for storing data.
 
+### Free and open source
+
+| Tool | Open source? | Cost to start |
+|---|---|---|
+| Next.js, React, TypeScript | Yes | Free |
+| PostgreSQL | Yes | Free software |
+| Supabase | Yes, and you can run it yourself | Free plan |
+| Cloudflare Workers | No (the OpenNext adapter that runs Next.js on it is) | Free plan |
+| GitHub | No | Free plan |
+
+Running open-source software on our own server is not automatically free: we would pay for the server and look after security and backups ourselves.
+
 ### What else we could use
 
 | Option | Why it is not our first choice |
@@ -44,10 +58,19 @@ This is a recommendation for our situation. No single choice is best for every p
 | Staying with plain HTML and browser storage | Fine for one person, but cannot support accounts or sharing safely |
 
 ### Cost (checked December 2026, in US dollars)
-- **Supabase:** free to start, with a 500 MB database. Free projects pause after a week without activity and have no backups. The paid plan starts at $25 a month.
-- **Vercel:** the free plan is meant for personal, non-commercial projects. Expect to pay (from $20 per user a month) once we offer Promptly to companies.
 
-Prices change, so check [Supabase pricing](https://supabase.com/pricing) and [Vercel's plans](https://vercel.com/docs/plans/hobby) before deciding.
+| Service | Free plan | Watch out for | Next step up |
+|---|---|---|---|
+| Supabase | 500 MB database, 1 GB file storage | Pauses after a week without activity. No backups | From $25 a month |
+| Cloudflare Workers | 100,000 requests a day | Each request gets very little computing time (10 ms), and the app must stay under 3 MB compressed | From $5 a month |
+
+We chose Cloudflare over Vercel because Vercel's free plan is only for personal or non-commercial use. Test an early version on Cloudflare to confirm it fits the free limits, and read its terms before launch.
+
+**While on free plans:** export a copy of the database regularly, and do not put real company data in it until we have reliable backups.
+
+**When to start paying:** when real users depend on Promptly, a company signs up, or we get close to a limit.
+
+Prices and limits change, so check [Supabase pricing](https://supabase.com/pricing), [Cloudflare pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Vercel's terms](https://vercel.com/terms).
 
 ## Our privacy promises
 
@@ -92,6 +115,7 @@ A "data model" is a list of the things we store. The detailed version is in [`do
 
 ## Still to decide
 
+- Will Promptly's own code be open source? If so, we need to choose a licence.
 - Who keeps an assigned goal when someone leaves a company?
 - Can a company require sharing? Our suggestion: not for personal goals.
 - What privacy and workplace law advice do we need before a company uses Promptly?
